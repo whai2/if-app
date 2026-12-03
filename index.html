@@ -301,9 +301,9 @@
   // 배포 파일 주소. 비어 있으면 '준비 중'으로 보인다.
   const RELEASE = {
     version: '0.1.0',
-    macArm: '',
-    macIntel: '',
-    win: '',
+    macArm: 'https://github.com/whai2/if-app/releases/download/v0.1.0/if-0.1.0-mac-arm64.dmg',
+    macIntel: 'https://github.com/whai2/if-app/releases/download/v0.1.0/if-0.1.0-mac-x64.dmg',
+    win: 'https://github.com/whai2/if-app/releases/download/v0.1.0/if-0.1.0-win-setup.exe',
   }
 
   const dl = (href, label, os, cls) =>
@@ -330,10 +330,10 @@
 
   fetch('works.json').then((r) => r.json()).then((works) => {
     const show = works.slice(0, 18)
-    document.querySelector('[data-works-title]').textContent = `이프 오리지널 ${works.length}편`
+    document.querySelector('[data-works-title]').textContent = '이프 오리지널'
     document.querySelector('[data-works]').innerHTML = show.map((w) =>
       `<div class="work"><img src="img/covers/${w.id}.jpg" alt="" loading="lazy" /><b>${w.title}</b><span>${w.tagline}</span></div>`).join('')
-    if (works.length > show.length) document.querySelector('[data-works-more]').textContent = `외 ${works.length - show.length}편, 계속 늘어나는 중`
+    if (works.length > show.length) document.querySelector('[data-works-more]').textContent = '더 많은 작품이 앱에 있어요. 계속 늘어나는 중'
   }).catch(() => {})
 </script>
 </body>

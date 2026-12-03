@@ -1,8 +1,8 @@
 [
  {
-  "id": "f-to-s",
-  "title": "측정 오류로 S급이 된 F급",
-  "tagline": "진짜 능력은 F급. 들키면 퇴학이다.",
+  "id": "dragon-academy",
+  "title": "드래곤인 걸 들키면 전쟁이다",
+  "tagline": "인간 마법학원에 용이 입학했다.",
   "endings": 8
  },
  {
@@ -18,9 +18,9 @@
   "endings": 8
  },
  {
-  "id": "dragon-academy",
-  "title": "드래곤인 걸 들키면 전쟁이다",
-  "tagline": "인간 마법학원에 용이 입학했다.",
+  "id": "f-to-s",
+  "title": "측정 오류로 S급이 된 F급",
+  "tagline": "진짜 능력은 F급. 들키면 퇴학이다.",
   "endings": 8
  },
  {
