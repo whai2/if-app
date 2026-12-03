@@ -1,0 +1,80 @@
+[
+ {
+  "id": "f-to-s",
+  "title": "측정 오류로 S급이 된 F급",
+  "tagline": "진짜 능력은 F급. 들키면 퇴학이다.",
+  "endings": 8
+ },
+ {
+  "id": "dragon-academy",
+  "title": "드래곤인 걸 들키면 전쟁이다",
+  "tagline": "인간 마법학원에 용이 입학했다.",
+  "endings": 8
+ },
+ {
+  "id": "ship-7days",
+  "title": "7일 뒤 이 우주선은 부서진다",
+  "tagline": "죽으면 출항 첫날로. 범인은 승무원 중에 있다.",
+  "endings": 8
+ },
+ {
+  "id": "frost-oath",
+  "title": "처형 1년 전, 북부 대공과 계약했다",
+  "tagline": "회귀했다. 이번엔 내가 조건을 건다.",
+  "endings": 8
+ },
+ {
+  "id": "gate-mars",
+  "title": "게이트 너머는 화성이었다",
+  "tagline": "던전인 줄 알았던 곳은 200년 뒤 화성.",
+  "endings": 8
+ },
+ {
+  "id": "nine-ais",
+  "title": "신급 AI 아홉의 유일한 관리자",
+  "tagline": "세계를 운영하는 AI 9기. 관리자는 나 하나.",
+  "endings": 8
+ },
+ {
+  "id": "memory-broker",
+  "title": "기억 브로커, 네오서울 2079",
+  "tagline": "기억을 사고판다. 오늘 의뢰는 내 기억이다.",
+  "endings": 8
+ },
+ {
+  "id": "orbit-academy",
+  "title": "궤도 사관학교의 지상 출신 장학생",
+  "tagline": "궤도 태생만 함장이 된다. 지금까지는.",
+  "endings": 8
+ },
+ {
+  "id": "border-fort-cadet-exam",
+  "title": "변경 요새 아카데미, 시험이 곧 실전",
+  "tagline": "낙제는 퇴학이 아니라 전사다",
+  "endings": 8
+ },
+ {
+  "id": "borrowed-three-days-back",
+  "title": "사흘만 되감는 대신 10년을 꺾였다",
+  "tagline": "짧게 돌아가고, 길게 잃는다",
+  "endings": 8
+ },
+ {
+  "id": "exam-proctor-swapped-seat",
+  "title": "입학시험 감독관과 자리를 바꿨다",
+  "tagline": "수험생인 척 하는 감독관, 감독관인 척 하는 나",
+  "endings": 8
+ },
+ {
+  "id": "frost-bride-ledger-nine",
+  "title": "대공의 아홉 번째 계약서에 서명했다",
+  "tagline": "앞선 여덟 명은 모두 사라졌다",
+  "endings": 8
+ },
+ {
+  "id": "frost-exile-villainess",
+  "title": "유배지 악녀, 처형보다 겨울이 먼저 온다",
+  "tagline": "D-100, 눈이 녹으면 사형장이 열린다",
+  "endings": 8
+ }
+]
