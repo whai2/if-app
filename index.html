@@ -260,13 +260,7 @@
         </details>
         <details>
           <summary>맥에서 "'If'을(를) 열지 않음" 창이 떠요</summary>
-          <p>아직 Apple 공증 전이라 맥이 처음 실행을 막는 거예요. 앱이 고장 난 건 아니에요.</p>
-          <ol style="margin:10px 0 0 20px;line-height:1.8">
-            <li>창에서 <b>"휴지통으로 이동" 말고 "완료"</b>를 눌러요.</li>
-            <li><b>시스템 설정 › 개인정보 보호 및 보안</b>을 열고 맨 아래로 내려요.</li>
-            <li>"'If'이(가) 차단되었습니다" 옆 <b>"그래도 열기"</b>를 누르고 맥 암호를 넣어요.</li>
-            <li>한 번 더 뜨는 창에서 <b>"그래도 열기"</b>. 다음부터는 바로 열려요.</li>
-          </ol>
+          <p>0.1.1부터는 Apple 공증을 받아서 이 창 없이 바로 열려요. 이 창이 뜬다면 예전 버전(0.1.0)이에요. 위 버튼으로 새 버전을 받아 응용 프로그램 폴더의 이프를 덮어쓰면 돼요.</p>
         </details>
         <details>
           <summary>윈도우에서 "Windows의 PC 보호" 창이 떠요</summary>
@@ -306,10 +300,10 @@
 <script>
   // 배포 파일 주소. 비어 있으면 '준비 중'으로 보인다.
   const RELEASE = {
-    version: '0.1.0',
-    macArm: 'https://github.com/whai2/if-app/releases/download/v0.1.0/if-0.1.0-mac-arm64.dmg',
-    macIntel: 'https://github.com/whai2/if-app/releases/download/v0.1.0/if-0.1.0-mac-x64.dmg',
-    win: 'https://github.com/whai2/if-app/releases/download/v0.1.0/if-0.1.0-win-setup.exe',
+    version: '0.1.1',
+    macArm: 'https://github.com/whai2/if-app/releases/download/v0.1.1/if-0.1.1-mac-arm64.dmg',
+    macIntel: 'https://github.com/whai2/if-app/releases/download/v0.1.1/if-0.1.1-mac-x64.dmg',
+    win: 'https://github.com/whai2/if-app/releases/download/v0.1.1/if-0.1.1-win-setup.exe',
   }
 
   const dl = (href, label, os, cls) =>
