@@ -49,7 +49,7 @@
   .hero p.lead { margin: 22px auto 0; max-width: 620px; font-size: 19px; color: var(--sub); }
   .downloads { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
   .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
-  .window { margin: 56px auto 0; max-width: 1040px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px #2a1d6b26, 0 4px 14px #00000010; background: #fff; }
+  .window { margin: 56px auto 0; max-width: 860px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px #2a1d6b26, 0 4px 14px #00000010; background: #fff; }
   .window .bar { height: 34px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 7px; padding: 0 14px; }
   .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #dcdce2; }
 
@@ -78,7 +78,8 @@
   .card { border-radius: 12px; overflow: hidden; background: #1d1a29; position: relative; aspect-ratio: 2 / 3; }
   .card img { width: 100%; height: 100%; object-fit: cover; }
   .card .g { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; color: #fff; }
-  .card .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 10px; font-size: 12.5px; font-weight: 700; background: linear-gradient(transparent, #000000c0); }
+  .card .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 10px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.35; background: linear-gradient(transparent, #000000cc); }
+  .card .t small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 500; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card.locked img { filter: blur(10px) brightness(.45); transform: scale(1.1); }
   .card.locked .t { color: #ffffff99; }
   .g-N { background: var(--n); } .g-R { background: var(--r); } .g-SR { background: var(--sr); } .g-SSR { background: var(--ssr); }
@@ -199,9 +200,9 @@
     <div class="wrap">
       <p class="kicker" style="color:#a996ff">엔딩 8종</p>
       <h2>들키는 결말부터,<br />제도를 끝내는 결말까지</h2>
-      <p class="sec-lead">〈측정 오류로 S급이 된 F급〉의 엔딩 도감. 등급이 높을수록 가는 길이 좁아요.</p>
+      <p class="sec-lead">작품마다 엔딩 8종, 본 엔딩은 그 작품의 그림체로 카드가 돼요. 등급이 높을수록 가는 길이 좁아요.</p>
       <div class="ending-row" data-endings></div>
-      <p class="collect">N 2 · R 3 · SR 2 · SSR 1 — 아직 못 본 엔딩은 가려져 있어요.</p>
+      <p class="collect">작품마다 N 2 · R 3 · SR 2 · SSR 1 — 아직 못 본 엔딩은 가려져 있어요.</p>
     </div>
   </section>
 
@@ -313,12 +314,19 @@
   })
   document.querySelector('[data-version]').textContent = `버전 ${RELEASE.version}`
 
+  // 작품마다 그림체가 다르다는 게 보이게, 기본 작품 8편에서 하나씩 (못 본 엔딩 2장은 가림)
   const ENDINGS = [
-    ['erased', '기록 말소', 'N', 0], ['ordinary', '평범한 F급', 'N', 0], ['fake-graduate', '가짜 S급의 졸업', 'R', 0], ['harin', '하린의 대가', 'R', 0],
-    ['shutdown', '아르고스를 끈 학생', 'R', 1], ['accomplice', '학생회의 공범', 'SR', 0], ['true-causality', '진짜 인과 조작', 'SR', 1], ['eleventh', '11번의 이름', 'SSR', 1],
+    ['gate-mars-year-2231', '2231년', 'SSR', '게이트 너머는 화성이었다', 1],
+    ['frost-oath-northern-spring', '북부의 봄', 'SR', '처형 1년 전, 북부 대공과 계약했다', 0],
+    ['dragon-academy-best-human', '학원 최고의 인간', 'R', '드래곤인 걸 들키면 전쟁이다', 0],
+    ['memory-broker-kowloon-king', '구룡의 왕', 'R', '기억 브로커, 네오서울 2079', 0],
+    ['nine-ais-jaeha', '재하의 혁명', 'R', '신급 AI 아홉의 유일한 관리자', 0],
+    ['orbit-academy-two-skies', '두 하늘의 조약', 'SR', '궤도 사관학교의 지상 출신 장학생', 0],
+    ['ship-7days-detained', '구금된 정비사', 'N', '7일 뒤 이 우주선은 부서진다', 0],
+    ['f-to-s-erased', '기록 말소', 'N', '측정 오류로 S급이 된 F급', 1],
   ]
-  document.querySelector('[data-endings]').innerHTML = ENDINGS.map(([id, name, g, locked]) =>
-    `<div class="card ${locked ? 'locked' : ''}"><img src="img/endings/${id}.jpg" alt="" loading="lazy" /><span class="g g-${g}">${g}</span><span class="t">${locked ? '???' : name}</span></div>`).join('')
+  document.querySelector('[data-endings]').innerHTML = ENDINGS.map(([id, name, g, work, locked]) =>
+    `<div class="card ${locked ? 'locked' : ''}" title="${work}"><img src="img/endings/${id}.jpg" alt="" loading="lazy" /><span class="g g-${g}">${g}</span><span class="t">${locked ? '???' : name}<small>${work}</small></span></div>`).join('')
 
   fetch('works.json').then((r) => r.json()).then((works) => {
     const show = works.slice(0, 18)

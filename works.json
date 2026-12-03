@@ -6,48 +6,6 @@
   "endings": 8
  },
  {
-  "id": "dragon-academy",
-  "title": "드래곤인 걸 들키면 전쟁이다",
-  "tagline": "인간 마법학원에 용이 입학했다.",
-  "endings": 8
- },
- {
-  "id": "ship-7days",
-  "title": "7일 뒤 이 우주선은 부서진다",
-  "tagline": "죽으면 출항 첫날로. 범인은 승무원 중에 있다.",
-  "endings": 8
- },
- {
-  "id": "frost-oath",
-  "title": "처형 1년 전, 북부 대공과 계약했다",
-  "tagline": "회귀했다. 이번엔 내가 조건을 건다.",
-  "endings": 8
- },
- {
-  "id": "gate-mars",
-  "title": "게이트 너머는 화성이었다",
-  "tagline": "던전인 줄 알았던 곳은 200년 뒤 화성.",
-  "endings": 8
- },
- {
-  "id": "nine-ais",
-  "title": "신급 AI 아홉의 유일한 관리자",
-  "tagline": "세계를 운영하는 AI 9기. 관리자는 나 하나.",
-  "endings": 8
- },
- {
-  "id": "memory-broker",
-  "title": "기억 브로커, 네오서울 2079",
-  "tagline": "기억을 사고판다. 오늘 의뢰는 내 기억이다.",
-  "endings": 8
- },
- {
-  "id": "orbit-academy",
-  "title": "궤도 사관학교의 지상 출신 장학생",
-  "tagline": "궤도 태생만 함장이 된다. 지금까지는.",
-  "endings": 8
- },
- {
   "id": "border-fort-cadet-exam",
   "title": "변경 요새 아카데미, 시험이 곧 실전",
   "tagline": "낙제는 퇴학이 아니라 전사다",
@@ -57,6 +15,12 @@
   "id": "borrowed-three-days-back",
   "title": "사흘만 되감는 대신 10년을 꺾였다",
   "tagline": "짧게 돌아가고, 길게 잃는다",
+  "endings": 8
+ },
+ {
+  "id": "dragon-academy",
+  "title": "드래곤인 걸 들키면 전쟁이다",
+  "tagline": "인간 마법학원에 용이 입학했다.",
   "endings": 8
  },
  {
@@ -72,9 +36,225 @@
   "endings": 8
  },
  {
+  "id": "ship-7days",
+  "title": "7일 뒤 이 우주선은 부서진다",
+  "tagline": "죽으면 출항 첫날로. 범인은 승무원 중에 있다.",
+  "endings": 8
+ },
+ {
   "id": "frost-exile-villainess",
   "title": "유배지 악녀, 처형보다 겨울이 먼저 온다",
   "tagline": "D-100, 눈이 녹으면 사형장이 열린다",
+  "endings": 8
+ },
+ {
+  "id": "funeral-returns-only",
+  "title": "내 장례식으로만 회귀한다",
+  "tagline": "매번 관 속에서 눈을 뜬다",
+  "endings": 8
+ },
+ {
+  "id": "frost-oath",
+  "title": "처형 1년 전, 북부 대공과 계약했다",
+  "tagline": "회귀했다. 이번엔 내가 조건을 건다.",
+  "endings": 8
+ },
+ {
+  "id": "graduation-exam-nobody-passes",
+  "title": "졸업시험 합격자는 100년째 0명",
+  "tagline": "통과하면 아카데미가 사라진다",
+  "endings": 8
+ },
+ {
+  "id": "guild-ledger-f-rank-manager",
+  "title": "만년 F급 길드를 떠안은 회계사",
+  "tagline": "전투력 0, 길드는 내가 살린다",
+  "endings": 8
+ },
+ {
+  "id": "gate-mars",
+  "title": "게이트 너머는 화성이었다",
+  "tagline": "던전인 줄 알았던 곳은 200년 뒤 화성.",
+  "endings": 8
+ },
+ {
+  "id": "half-memory-returner",
+  "title": "회귀했는데 기억이 반밖에 안 왔다",
+  "tagline": "아는 미래가 절반, 틀린 절반",
+  "endings": 8
+ },
+ {
+  "id": "hidden-class-janitor",
+  "title": "히든 직업이 청소부라고요?",
+  "tagline": "쓸고 닦을수록 비밀이 드러난다",
+  "endings": 8
+ },
+ {
+  "id": "nine-ais",
+  "title": "신급 AI 아홉의 유일한 관리자",
+  "tagline": "세계를 운영하는 AI 9기. 관리자는 나 하나.",
+  "endings": 8
+ },
+ {
+  "id": "last-gate-closer-loop",
+  "title": "마지막 게이트를 닫던 날, 나는 삼수생이 됐다",
+  "tagline": "세계를 구하고 깼더니 열아홉이었다",
+  "endings": 8
+ },
+ {
+  "id": "last-loop-no-restart",
+  "title": "이번이 마지막 회귀라고 통보받았다",
+  "tagline": "99번째, 다음은 없다",
+  "endings": 8
+ },
+ {
+  "id": "memory-broker",
+  "title": "기억 브로커, 네오서울 2079",
+  "tagline": "기억을 사고판다. 오늘 의뢰는 내 기억이다.",
+  "endings": 8
+ },
+ {
+  "id": "last-place-class-grader",
+  "title": "낙제반 담임이 된 신입 조교",
+  "tagline": "열둘 전원 퇴학, 막으면 교수다",
+  "endings": 8
+ },
+ {
+  "id": "loop-forgets-you",
+  "title": "루프마다 사람들이 나를 한 명씩 잊는다",
+  "tagline": "돌릴수록 나는 없어진다",
+  "endings": 8
+ },
+ {
+  "id": "orbit-academy",
+  "title": "궤도 사관학교의 지상 출신 장학생",
+  "tagline": "궤도 태생만 함장이 된다. 지금까지는.",
+  "endings": 8
+ },
+ {
+  "id": "loop-tax-collector",
+  "title": "루프 횟수를 세금으로 걷어 가는 왕국",
+  "tagline": "돌아갈 때마다 세금을 낸다",
+  "endings": 8
+ },
+ {
+  "id": "poison-duchess-ledger-nights",
+  "title": "독부(毒婦) 공작부인의 가계부",
+  "tagline": "처형 90일 전, 장부부터 조작한다",
+  "endings": 8
+ },
+ {
+  "id": "professor-replacing-corpse",
+  "title": "내 지도교수는 이미 죽었다",
+  "tagline": "학기 끝까지 시체를 가르쳐라",
+  "endings": 8
+ },
+ {
+  "id": "ranking-match-fixer",
+  "title": "랭킹전 승부조작을 들킨 날",
+  "tagline": "내가 판 승부, 내가 뒤집는다",
+  "endings": 8
+ },
+ {
+  "id": "return-into-enemy-body",
+  "title": "회귀했더니 원수의 몸이었다",
+  "tagline": "복수 상대의 얼굴로 돌아왔다",
+  "endings": 8
+ },
+ {
+  "id": "rewind-costs-others-years",
+  "title": "되감을 때마다 다른 사람 1년을 쓴다",
+  "tagline": "내 회귀 비용은 남이 낸다",
+  "endings": 8
+ },
+ {
+  "id": "salt-road-ice-widow",
+  "title": "소금길 과부, 북부 대공에게 팔렸다",
+  "tagline": "내 상단을 되찾는 데 12개월",
+  "endings": 8
+ },
+ {
+  "id": "scholarship-debt-collector",
+  "title": "장학금 담보로 내 수명을 잡혔다",
+  "tagline": "학기마다 1년씩, 남은 건 네 학기",
+  "endings": 8
+ },
+ {
+  "id": "seven-corpses-one-return",
+  "title": "일곱 번째 시체는 내가 아니어야 한다",
+  "tagline": "회귀 횟수는 일곱, 시체는 매번 하나",
+  "endings": 8
+ },
+ {
+  "id": "shared-loop-four-people",
+  "title": "네 명이 같은 하루에 갇혔고 범인이 섞였다",
+  "tagline": "루프 동료 중 하나가 원인이다",
+  "endings": 8
+ },
+ {
+  "id": "siege-day-forty-one",
+  "title": "함락 41일째로만 돌아가는 성주대리",
+  "tagline": "매번 성이 뚫린 그 하루로 떨어진다",
+  "endings": 8
+ },
+ {
+  "id": "stepmother-of-seven-knives",
+  "title": "계모로 빙의했는데 아이들이 나를 노린다",
+  "tagline": "D-60, 상속자 넷이 전부 내 칼이다",
+  "endings": 8
+ },
+ {
+  "id": "student-council-impeachment",
+  "title": "학생회장 탄핵까지 30일",
+  "tagline": "서기인 내가 회장을 끌어내려야 한다",
+  "endings": 8
+ },
+ {
+  "id": "swapped-with-my-villainess",
+  "title": "악역과 몸이 바뀐 날",
+  "tagline": "그녀가 내 인생을 더 잘 산다",
+  "endings": 8
+ },
+ {
+  "id": "the-villainess-reads-her-own-trial",
+  "title": "내 처형 재판 기록을 먼저 읽어버렸다",
+  "tagline": "증언 열두 개, 전부 바꿔치울 시간",
+  "endings": 8
+ },
+ {
+  "id": "two-academies-one-body",
+  "title": "두 아카데미에 동시 입학한 대역",
+  "tagline": "적국 수석과 우리 수석, 둘 다 나다",
+  "endings": 8
+ },
+ {
+  "id": "two-minute-duel-loop",
+  "title": "2분마다 결투장으로 돌아온다",
+  "tagline": "졌다. 또 2분 전이다",
+  "endings": 8
+ },
+ {
+  "id": "two-year-winter-notary",
+  "title": "대공의 이혼 공증인으로 고용됐습니다",
+  "tagline": "계약 종료일을 설계하는 쪽이 나다",
+  "endings": 8
+ },
+ {
+  "id": "underwater-academy-pressure",
+  "title": "수심 2천, 심해 아카데미",
+  "tagline": "탈락자는 퇴학 대신 수압을 받는다",
+  "endings": 8
+ },
+ {
+  "id": "villainess-of-the-salt-canal",
+  "title": "운하 도시의 악녀, 60일",
+  "tagline": "처형대 대신 상인 길드를 산다",
+  "endings": 8
+ },
+ {
+  "id": "wrong-class-assignment",
+  "title": "반 배정 오류, 나는 교수반에 섞였다",
+  "tagline": "학생인 척하는 교수들 사이, 유일한 학생",
   "endings": 8
  }
 ]
