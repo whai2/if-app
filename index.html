@@ -158,9 +158,10 @@
       if (rest.length) q.set('utm_content', rest.join('-'))
     }
     const qs = q.toString()
-    // config의 page_location은 자동 page_view에 안 실린다(12/4 확인) → set으로 둔다. # 뒤도 여기서 빠진다
+    // 자동 첫 page_view는 실제 주소(ref 그대로)로 나가 출처가 안 잡힌다(12/4 확인) → 끄고 바꾼 주소로 직접 보낸다. # 뒤는 보내지 않는다
     gtag('set', { page_location: location.origin + location.pathname + (qs ? '?' + qs : '') })
-    gtag('config', 'G-NJLVGS5VR2', { linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] } })
+    gtag('config', 'G-NJLVGS5VR2', { send_page_view: false, linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] } })
+    gtag('event', 'page_view')
   }
 </script>
 </head>
