@@ -117,7 +117,8 @@
   .final { text-align: center; background: var(--brand-grad); color: #fff; border-radius: 24px; padding: 64px 24px; margin: 0 24px; }
   .final h2 { color: #fff; }
   .final p { margin-top: 12px; opacity: .85; }
-  .web-play { margin-top: 12px; display: flex; justify-content: center; }
+  .web-play { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+  .web-play .ghost-light { background: transparent; color: inherit; border: 1px solid currentColor; opacity: .8; }
   .web-play .btn { padding: 13px 26px; font-size: 16px; }
   .final .web-play .btn { background: #fff; color: #5b3df5; box-shadow: 0 6px 20px #00000026; }
   .final .downloads .btn.primary { background: #fff; color: var(--text); }
@@ -185,7 +186,7 @@
       <h1>만약에, 로 시작하는 이야기.<br /><em>엔딩까지 가는</em> 판타지 시뮬레이션</h1>
       <p class="lead">안 잊고, 안 봐주는 AI 게임 마스터. 내 선택은 스탯으로 남고, 결과는 판정으로 돌아옵니다. 작품마다 엔딩 8종, 처형되는 결말부터 세계를 끝내는 결말까지.</p>
       <div class="downloads" data-downloads></div>
-      <div class="web-play"><a class="btn brand" href="https://if-web-novel.vercel.app/">설치 없이 웹에서 바로 이용하기 →</a></div>
+      <div class="web-play"><a class="btn brand" href="https://if-web-novel.vercel.app/try.html?utm_source=if-app&amp;utm_medium=landing&amp;utm_campaign=taster&amp;utm_content=hero">구독·설치 없이 1분 맛보기 →</a><a class="btn ghost-light" href="https://if-web-novel.vercel.app/">웹에서 둘러보기</a></div>
       <p class="fine">이야기는 내 Claude Code 또는 ChatGPT(Codex) 계정으로 내 컴퓨터에서 만들어져요.</p>
       <div class="window">
         <div class="bar"><i></i><i></i><i></i></div>
@@ -349,6 +350,7 @@
     const a = e.target.closest && e.target.closest('a[href]')
     if (!a || !window.gtag) return
     if (OS[a.href]) gtag('event', 'download_click', { platform: OS[a.href], app_version: RELEASE.version })
+    else if (a.href.startsWith('https://if-web-novel.vercel.app/try')) gtag('event', 'taster_click')
     else if (a.href.startsWith('https://if-web-novel.vercel.app')) gtag('event', 'web_click')
   })
 
