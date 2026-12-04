@@ -158,11 +158,9 @@
       if (rest.length) q.set('utm_content', rest.join('-'))
     }
     const qs = q.toString()
-    const cfg = {
-      page_location: location.origin + location.pathname + (qs ? '?' + qs : ''),
-      linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] },
-    }
-    gtag('config', 'G-NJLVGS5VR2', cfg)
+    // config의 page_location은 자동 page_view에 안 실린다(12/4 확인) → set으로 둔다. # 뒤도 여기서 빠진다
+    gtag('set', { page_location: location.origin + location.pathname + (qs ? '?' + qs : '') })
+    gtag('config', 'G-NJLVGS5VR2', { linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] } })
   }
 </script>
 </head>
