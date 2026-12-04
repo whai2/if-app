@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>쓰던 구독으로 연결하기 — 이프</title>
+<meta name="description" content="이프는 AI 요금을 따로 받지 않아요. 쓰던 ChatGPT·Claude 구독을 3단계로 연결하는 방법." />
+<meta property="og:title" content="쓰던 구독으로 이프 연결하기" />
+<meta property="og:description" content="ChatGPT·Claude 구독 로그인 한 번이면 끝. 추가 결제 0원." />
+<meta property="og:image" content="img/og.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="img/icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f6f8; --line: #ebebef; --text: #242424; --sub: #4a4a52; --muted: #8c8c95;
+    --brand: #6b4eff; --brand-deep: #4527d9; --brand-soft: #f0edff;
+    --brand-grad: linear-gradient(140deg, #8a6dff 0%, #6b4eff 45%, #4527d9 100%);
+    --n: #6f8db5; --r: #e0a43c; --sr: #22a888; --ssr: #8b5cf6;
+    --night: #121019;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased; line-height: 1.6; word-break: keep-all; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* 상단 */
+  header { position: sticky; top: 0; z-index: 10; background: #ffffffe6; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.04em; }
+  .mark { width: 30px; height: 30px; border-radius: 9px; background: var(--brand-grad); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 15px; font-style: italic; letter-spacing: -0.06em; box-shadow: 0 2px 8px #4527d940; }
+  header nav { display: flex; gap: 22px; color: var(--sub); font-size: 15px; }
+  header nav a:hover { color: var(--text); }
+  header .cta { margin-left: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-weight: 700; padding: 12px 20px; font-size: 15px; border: 1px solid transparent; transition: transform .15s, box-shadow .15s; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--text); color: #fff; }
+  .btn.brand { background: var(--brand-grad); color: #fff; box-shadow: 0 6px 20px #6b4eff40; }
+  .btn.ghost { border-color: #d6d6dd; background: #fff; }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+  .btn .os { font-size: 12px; opacity: .75; font-weight: 600; }
+
+  /* 히어로 */
+  .hero { padding: 88px 0 40px; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 6px 12px; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.15; letter-spacing: -0.045em; font-weight: 800; }
+  .hero h1 em { font-style: normal; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { margin: 22px auto 0; max-width: 620px; font-size: 19px; color: var(--sub); }
+  .downloads { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .window { margin: 56px auto 0; max-width: 1040px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px #2a1d6b26, 0 4px 14px #00000010; background: #fff; }
+  .window .bar { height: 34px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 7px; padding: 0 14px; }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #dcdce2; }
+
+  /* 섹션 공통 */
+  section { padding: 96px 0; }
+  .kicker { font-size: 14px; font-weight: 700; color: var(--brand); margin-bottom: 10px; }
+  h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.25; letter-spacing: -0.04em; font-weight: 800; }
+  .sec-lead { margin-top: 14px; color: var(--sub); font-size: 17px; max-width: 640px; }
+
+  /* 특징 */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+  .feature { background: var(--panel); border-radius: 16px; padding: 28px; }
+  .feature .ico { font-size: 26px; }
+  .feature h3 { margin-top: 14px; font-size: 19px; letter-spacing: -0.03em; }
+  .feature p { margin-top: 8px; color: var(--sub); font-size: 15px; }
+  .stat-demo { margin-top: 16px; display: grid; gap: 8px; }
+  .stat-demo div { display: grid; grid-template-columns: 74px 1fr 38px; align-items: center; gap: 10px; font-size: 13px; color: var(--sub); }
+  .stat-demo b { height: 6px; border-radius: 3px; background: #e2e2e8; position: relative; overflow: hidden; }
+  .stat-demo b::after { content: ''; position: absolute; inset: 0; width: var(--v); background: var(--brand); border-radius: 3px; }
+  .stat-demo span { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* 엔딩 (어두운 띠) */
+  .endings { background: var(--night); color: #f2f0fa; }
+  .endings .sec-lead { color: #b8b3cc; }
+  .ending-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; margin-top: 44px; }
+  .card { border-radius: 12px; overflow: hidden; background: #1d1a29; position: relative; aspect-ratio: 2 / 3; }
+  .card img { width: 100%; height: 100%; object-fit: cover; }
+  .card .g { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 6px; color: #fff; }
+  .card .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 10px; font-size: 12.5px; font-weight: 700; background: linear-gradient(transparent, #000000c0); }
+  .card.locked img { filter: blur(10px) brightness(.45); transform: scale(1.1); }
+  .card.locked .t { color: #ffffff99; }
+  .g-N { background: var(--n); } .g-R { background: var(--r); } .g-SR { background: var(--sr); } .g-SSR { background: var(--ssr); }
+  .collect { margin-top: 22px; font-size: 14px; color: #8f8aa6; }
+
+  /* 화면 둘 */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; }
+  .split figure { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 12px 40px #00000012; }
+  .split figcaption { padding: 14px 18px; font-size: 14px; color: var(--sub); border-top: 1px solid var(--line); background: #fff; }
+
+  /* 작품 벽 */
+  .works { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 44px; }
+  .work img { border-radius: 10px; aspect-ratio: 2 / 3; object-fit: cover; width: 100%; background: var(--panel); }
+  .work b { display: block; margin-top: 8px; font-size: 14px; line-height: 1.35; letter-spacing: -0.02em; }
+  .work span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+  .more-works { margin-top: 26px; color: var(--muted); font-size: 14px; }
+
+  /* 시작하기 */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; counter-reset: step; }
+  .step { border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); font-weight: 800; font-size: 14px; }
+  .step h3 { margin-top: 14px; font-size: 18px; letter-spacing: -0.03em; }
+  .step p { margin-top: 6px; color: var(--sub); font-size: 15px; }
+
+  /* FAQ */
+  .faq { margin-top: 36px; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); padding: 20px 4px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::after { content: '+'; color: var(--muted); font-weight: 400; font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: '−'; }
+  details p { margin-top: 10px; color: var(--sub); font-size: 15px; }
+  details code { background: var(--panel); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+
+  /* 마지막 CTA */
+  .final { text-align: center; background: var(--brand-grad); color: #fff; border-radius: 24px; padding: 64px 24px; margin: 0 24px; }
+  .final h2 { color: #fff; }
+  .final p { margin-top: 12px; opacity: .85; }
+  .final .downloads .btn.primary { background: #fff; color: var(--text); }
+  .final .downloads .btn.ghost { background: transparent; color: #fff; border-color: #ffffff80; }
+  .final .fine { color: #ffffffb0; }
+
+  footer { padding: 48px 0 60px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+  footer nav { display: flex; gap: 18px; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    header nav { display: none; }
+    .features, .steps { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; }
+    .ending-row { grid-template-columns: repeat(4, 1fr); }
+    .works { grid-template-columns: repeat(3, 1fr); }
+    section { padding: 72px 0; }
+  }
+</style>
+<style>
+  .doc { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
+  .doc h1 { font-size: 34px; letter-spacing: -0.04em; }
+  .doc .date { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .doc h2 { font-size: 20px; margin-top: 40px; }
+  .doc p, .doc li { color: var(--sub); font-size: 15.5px; margin-top: 10px; }
+  .doc ul { padding-left: 20px; }
+  .doc table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14.5px; }
+  .doc th, .doc td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; color: var(--sub); }
+  .doc th { background: var(--panel); color: var(--text); }
+  .todo { background: #fff6d6; padding: 1px 6px; border-radius: 4px; }
+</style>
+<!-- Google 애널리틱스(유입 경로 파악). 아래 스크립트가 gtag/js보다 먼저 돈다 -->
+<script>
+  window.dataLayer = window.dataLayer || []
+  function gtag() { dataLayer.push(arguments) }
+  // 예전 ?ref=<채널> 링크(이미 올린 글)도 GA 캠페인으로 센다: GA 태그가 읽기 전에 주소창의 ref를 utm_으로 바꾼다.
+  // (config·set의 page_location으로는 첫 page_view의 출처가 안 바뀐다 — 12/4 확인) utm_이 이미 있으면 그대로.
+  ;(() => {
+    const q = new URLSearchParams(location.search)
+    const ref = q.get('ref')
+    if (!ref || q.has('utm_source')) return
+    const [head, ...rest] = ref.split('-')
+    const SRC = { dc: 'dcinside', th: 'threads', ig: 'instagram', gn: 'geeknews', yt: 'youtube', tt: 'tiktok', st: 'streamer', card: 'if-app' }
+    q.delete('ref')
+    q.set('utm_source', SRC[head] || head)
+    q.set('utm_medium', 'ref')
+    q.set('utm_campaign', 'ref')
+    if (rest.length) q.set('utm_content', rest.join('-'))
+    history.replaceState(history.state, '', location.pathname + '?' + q + location.hash)
+  })()
+  gtag('js', new Date())
+  // GA는 주소의 # 뒤(웹 연결 토큰 등)를 보내지 않는다(12/4 확인)
+  gtag('config', 'G-NJLVGS5VR2', { linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] } })
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJLVGS5VR2"></script>
+<style>
+  .lead { font-size: 17px; color: var(--sub); margin-top: 14px; }
+  .need { margin-top: 24px; background: var(--brand-soft); border-radius: 14px; padding: 18px 20px; }
+  .need b { color: var(--brand-deep); }
+  .need ul { margin-top: 6px; }
+  .pick { display: flex; gap: 8px; margin-top: 36px; }
+  .pick input { display: none; }
+  .pick label { flex: 1; text-align: center; padding: 12px; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; cursor: pointer; color: var(--sub); }
+  #p-gpt:checked ~ .pick label[for=p-gpt], #p-claude:checked ~ .pick label[for=p-claude] { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+  .path { display: none; }
+  #p-gpt:checked ~ .path-gpt, #p-claude:checked ~ .path-claude { display: block; }
+  .radio { display: none; }
+  .stepbox { border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; margin-top: 16px; }
+  .stepbox h3 { font-size: 18px; letter-spacing: -0.03em; display: flex; gap: 10px; align-items: center; }
+  .stepbox h3 .n { width: 28px; height: 28px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-size: 14px; flex: none; }
+  .os { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .os > div { background: var(--panel); border-radius: 12px; padding: 14px 16px; }
+  .os h4 { font-size: 14px; }
+  .doc code, .os code { background: #fff; border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; font-size: 13px; word-break: break-all; }
+  pre.cmd { margin-top: 8px; background: var(--night); color: #ece9f5; border-radius: 10px; padding: 10px 12px; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+  .doc a.u { text-decoration: underline; color: var(--brand-deep); }
+  /* 앱 화면 예시: 설정 > AI 연결 카드와 같은 문구 */
+  .mock { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mk-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; background: #fff; }
+  .mk-card.on { border-color: var(--brand); }
+  .mk-row { display: flex; align-items: center; gap: 8px; }
+  .mk-badge { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #fff1e0; color: #b46a00; font-weight: 700; }
+  .mk-badge.ok { background: #e3f6ee; color: #1a8a5f; }
+  .mk-sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .mk-btn { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; background: var(--text); color: #fff; }
+  .mk-btn.g { background: #fff; color: var(--text); border: 1px solid #d6d6dd; }
+  .mock-cap { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .end { margin-top: 44px; text-align: center; }
+  .end .btn { margin: 6px; }
+  @media (max-width: 700px) { .os, .mock { grid-template-columns: 1fr; } .doc h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><span class="mark">if.</span>이프</a></div></header>
+<main class="doc">
+<h1>쓰던 구독으로 이프 연결하기</h1>
+<p class="lead">이프는 AI 요금을 따로 받지 않아요. 내 컴퓨터의 ChatGPT(Codex)나 Claude Code에 로그인해 두면, 이야기가 <b>이미 내고 있는 구독</b>으로 만들어져요. 처음 한 번만 하면 되고, 3~5분이면 끝나요.</p>
+
+<div class="need">
+  <b>준비물</b>
+  <ul>
+    <li>ChatGPT 또는 Claude <b>유료 요금제</b> (Codex·Claude Code를 쓸 수 있는 요금제)</li>
+    <li>맥(Apple 실리콘·인텔) 또는 윈도우 10/11 PC와 <a class="u" href="index.html#download">이프 앱</a></li>
+  </ul>
+</div>
+
+<input class="radio" type="radio" name="p" id="p-gpt" checked />
+<input class="radio" type="radio" name="p" id="p-claude" />
+<div class="pick"><label for="p-gpt">ChatGPT 구독으로</label><label for="p-claude">Claude 구독으로</label></div>
+
+<div class="path path-gpt">
+  <div class="stepbox">
+    <h3><span class="n">1</span>Codex 준비하기</h3>
+    <div class="os">
+      <div><h4>맥</h4><p><a class="u" href="https://chatgpt.com/download" target="_blank" rel="noreferrer">ChatGPT 데스크톱 앱</a>을 설치해 <b>응용 프로그램 폴더</b>에 두면 끝이에요. 이프가 앱 안에 들어 있는 Codex를 찾아 써요.</p></div>
+      <div><h4>윈도우</h4><p><a class="u" href="https://nodejs.org/ko" target="_blank" rel="noreferrer">Node.js</a>를 설치한 뒤, PowerShell에 아래 한 줄을 붙여 넣어요.</p><pre class="cmd">npm install -g @openai/codex</pre></div>
+    </div>
+  </div>
+  <div class="stepbox">
+    <h3><span class="n">2</span>이프에서 연결하기</h3>
+    <p>이프를 켜면 처음엔 설정 창이 저절로 열려요(아니면 오른쪽 위 <b>설정</b>). <b>AI 연결</b>에서 ChatGPT (Codex)의 <b>연결하기</b>를 누르면 브라우저에 ChatGPT 로그인 화면이 떠요. 평소 쓰는 계정으로 로그인하면 돼요.</p>
+    <div class="mock">
+      <div class="mk-card on"><div class="mk-row"><b>ChatGPT (Codex)</b><span class="mk-badge">연결 필요</span></div><div class="mk-sub">로그인이 필요해요</div><span class="mk-btn">연결하기</span></div>
+      <div class="mk-card on"><div class="mk-row"><b>ChatGPT (Codex)</b><span class="mk-badge ok">연결됨</span></div><div class="mk-sub">ChatGPT 계정 · 글이 써지는 대로 표시</div><span class="mk-btn g">다시 연결</span></div>
+    </div>
+    <p class="mock-cap">앱 화면 예시: 왼쪽에서 오른쪽처럼 <b>연결됨</b>으로 바뀌면 끝이에요.</p>
+  </div>
+  <div class="stepbox">
+    <h3><span class="n">3</span>이름 정하고 저장, 시작</h3>
+    <p>플레이어 이름을 적고 <b>저장</b>을 누른 뒤 작품을 골라 시작해요. 한 턴은 보통 15~20초쯤 걸리고, 글이 써지는 대로 바로 보여요.</p>
+  </div>
+</div>
+
+<div class="path path-claude">
+  <div class="stepbox">
+    <h3><span class="n">1</span>Claude Code 설치하기</h3>
+    <div class="os">
+      <div><h4>맥</h4><p>터미널에 아래 한 줄을 붙여 넣어요.</p><pre class="cmd">curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+      <div><h4>윈도우</h4><p>PowerShell에 아래 한 줄을 붙여 넣어요.</p><pre class="cmd">irm https://claude.ai/install.ps1 | iex</pre></div>
+    </div>
+    <p>공식 안내: <a class="u" href="https://claude.com/claude-code" target="_blank" rel="noreferrer">claude.com/claude-code</a></p>
+  </div>
+  <div class="stepbox">
+    <h3><span class="n">2</span>이프에서 연결하기</h3>
+    <p>이프를 켜면 처음엔 설정 창이 저절로 열려요(아니면 오른쪽 위 <b>설정</b>). <b>AI 연결</b>에서 Claude를 고르고 <b>연결하기</b>를 누르면 브라우저에 Claude 로그인 화면이 떠요. 구독 중인 claude.ai 계정으로 로그인하면 돼요.</p>
+    <div class="mock">
+      <div class="mk-card on"><div class="mk-row"><b>Claude</b><span class="mk-badge">연결 필요</span></div><div class="mk-sub">로그인이 필요해요</div><span class="mk-btn">연결하기</span></div>
+      <div class="mk-card on"><div class="mk-row"><b>Claude</b><span class="mk-badge ok">연결됨</span></div><div class="mk-sub">내 계정 · Pro 구독</div><span class="mk-btn g">다시 연결</span></div>
+    </div>
+    <p class="mock-cap">앱 화면 예시: 왼쪽에서 오른쪽처럼 <b>연결됨</b>으로 바뀌면 끝이에요.</p>
+  </div>
+  <div class="stepbox">
+    <h3><span class="n">3</span>이름 정하고 저장, 시작</h3>
+    <p>플레이어 이름을 적고 <b>저장</b>을 누른 뒤 작품을 골라 시작해요. 글이 써지는 대로 바로 보여요.</p>
+  </div>
+</div>
+
+<h2>막혔을 때</h2>
+<div class="faq">
+  <details><summary>'설치 필요'라고 떠요</summary><p>1단계 설치를 마친 뒤 AI 연결 옆 <b>상태 새로고침</b>을 눌러요. 맥에서 ChatGPT를 고른 경우, ChatGPT 앱이 <b>응용 프로그램 폴더</b>에 있어야 찾을 수 있어요. 윈도우는 설치 뒤 이프를 한 번 껐다 켜 주세요.</p></details>
+  <details><summary>연결하기를 눌러도 브라우저가 안 열려요</summary><p>카드 아래에 뜨는 <b>여기</b> 링크를 눌러 로그인 화면을 직접 열어요.</p></details>
+  <details><summary>로그인했는데 그대로 '연결 필요'예요</summary><p><b>상태 새로고침</b>을 누르고, 그래도 그대로면 <b>다시 연결</b>을 눌러 한 번 더 로그인해요.</p></details>
+  <details><summary>돈이 더 나가나요?</summary><p>아니요. 이프는 무료이고, 이야기는 내 구독의 사용량으로 만들어져요. 메시지마다 결제하는 일은 없어요. 구독 사용량 한도에 닿으면 잠시 쉬었다 이어 가면 돼요.</p></details>
+  <details><summary>내 계정 정보는 안전한가요?</summary><p>이프는 비밀번호나 토큰을 받지 않아요. 로그인은 OpenAI·Anthropic의 공식 화면에서 하고, 이프는 내 컴퓨터에 설치된 공식 Codex·Claude Code를 그대로 실행해요. 이프는 두 회사와 제휴 관계가 아닌 개인 개발 앱이에요.</p></details>
+</div>
+
+<div class="end">
+  <a class="btn brand" href="index.html#download">이프 앱 받기</a>
+  <a class="btn ghost" href="https://if-web-novel.vercel.app/try.html?utm_source=if-app&amp;utm_medium=connect&amp;utm_campaign=taster&amp;utm_content=connect-guide">설치 전에 1분 맛보기</a>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 이프</span><nav><a href="index.html">홈</a><a href="connect.html">연결 안내</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a></nav></div></footer>
+</body>
+</html>
