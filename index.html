@@ -138,32 +138,30 @@
     section { padding: 72px 0; }
   }
 </style>
-<!-- Google 애널리틱스(유입 경로 파악). 주소의 # 뒤(웹 연결 토큰 등)는 보내지 않는다 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJLVGS5VR2"></script>
+<!-- Google 애널리틱스(유입 경로 파악). 아래 스크립트가 gtag/js보다 먼저 돈다 -->
 <script>
   window.dataLayer = window.dataLayer || []
   function gtag() { dataLayer.push(arguments) }
-  gtag('js', new Date())
-  {
-    // 예전 ?ref=<채널> 링크(이미 올린 글)도 GA 캠페인으로 센다: GA에 보내는 주소에서만 utm_으로 바꾼다. utm_이 있으면 그대로
+  // 예전 ?ref=<채널> 링크(이미 올린 글)도 GA 캠페인으로 센다: GA 태그가 읽기 전에 주소창의 ref를 utm_으로 바꾼다.
+  // (config·set의 page_location으로는 첫 page_view의 출처가 안 바뀐다 — 12/4 확인) utm_이 이미 있으면 그대로.
+  ;(() => {
     const q = new URLSearchParams(location.search)
     const ref = q.get('ref')
-    if (ref && !q.has('utm_source')) {
-      const [head, ...rest] = ref.split('-')
-      const SRC = { dc: 'dcinside', th: 'threads', ig: 'instagram', gn: 'geeknews', yt: 'youtube', tt: 'tiktok', st: 'streamer', card: 'if-app' }
-      q.delete('ref')
-      q.set('utm_source', SRC[head] || head)
-      q.set('utm_medium', 'ref')
-      q.set('utm_campaign', 'ref')
-      if (rest.length) q.set('utm_content', rest.join('-'))
-    }
-    const qs = q.toString()
-    // 자동 첫 page_view는 실제 주소(ref 그대로)로 나가 출처가 안 잡힌다(12/4 확인) → 끄고 바꾼 주소로 직접 보낸다. # 뒤는 보내지 않는다
-    gtag('set', { page_location: location.origin + location.pathname + (qs ? '?' + qs : '') })
-    gtag('config', 'G-NJLVGS5VR2', { send_page_view: false, linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] } })
-    gtag('event', 'page_view')
-  }
+    if (!ref || q.has('utm_source')) return
+    const [head, ...rest] = ref.split('-')
+    const SRC = { dc: 'dcinside', th: 'threads', ig: 'instagram', gn: 'geeknews', yt: 'youtube', tt: 'tiktok', st: 'streamer', card: 'if-app' }
+    q.delete('ref')
+    q.set('utm_source', SRC[head] || head)
+    q.set('utm_medium', 'ref')
+    q.set('utm_campaign', 'ref')
+    if (rest.length) q.set('utm_content', rest.join('-'))
+    history.replaceState(history.state, '', location.pathname + '?' + q + location.hash)
+  })()
+  gtag('js', new Date())
+  // GA는 주소의 # 뒤(웹 연결 토큰 등)를 보내지 않는다(12/4 확인)
+  gtag('config', 'G-NJLVGS5VR2', { linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] } })
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJLVGS5VR2"></script>
 </head>
 <body>
 <header>
