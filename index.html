@@ -138,6 +138,17 @@
     section { padding: 72px 0; }
   }
 </style>
+<!-- Google 애널리틱스(유입 경로 파악). 주소의 # 뒤(웹 연결 토큰 등)는 보내지 않는다 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJLVGS5VR2"></script>
+<script>
+  window.dataLayer = window.dataLayer || []
+  function gtag() { dataLayer.push(arguments) }
+  gtag('js', new Date())
+  gtag('config', 'G-NJLVGS5VR2', {
+    page_location: location.origin + location.pathname + location.search,
+    linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] },
+  })
+</script>
 </head>
 <body>
 <header>
@@ -318,6 +329,15 @@
     el.innerHTML = dl(RELEASE.macArm, ' macOS', 'Apple 실리콘', 'primary') + dl(RELEASE.win, '⊞ Windows', '10 / 11', 'primary') + dl(RELEASE.macIntel, ' macOS', '인텔', 'ghost')
   })
   document.querySelector('[data-version]').textContent = `버전 ${RELEASE.version}`
+
+  // 다운로드·웹 버튼 클릭을 애널리틱스 이벤트로
+  const OS = { [RELEASE.macArm]: 'mac-arm64', [RELEASE.macIntel]: 'mac-x64', [RELEASE.win]: 'win' }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]')
+    if (!a || !window.gtag) return
+    if (OS[a.href]) gtag('event', 'download_click', { platform: OS[a.href], app_version: RELEASE.version })
+    else if (a.href.startsWith('https://if-web-novel.vercel.app')) gtag('event', 'web_click')
+  })
 
   // 작품마다 그림체가 다르다는 게 보이게, 기본 작품 8편에서 하나씩 (못 본 엔딩 2장은 가림)
   const ENDINGS = [
