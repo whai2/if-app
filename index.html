@@ -145,20 +145,22 @@
   function gtag() { dataLayer.push(arguments) }
   gtag('js', new Date())
   {
-    // 예전 ?ref=<채널> 링크(이미 올린 글)도 GA 캠페인으로 센다. utm_이 있으면 그쪽이 우선
+    // 예전 ?ref=<채널> 링크(이미 올린 글)도 GA 캠페인으로 센다: GA에 보내는 주소에서만 utm_으로 바꾼다. utm_이 있으면 그대로
     const q = new URLSearchParams(location.search)
     const ref = q.get('ref')
-    const cfg = {
-      page_location: location.origin + location.pathname + location.search,
-      linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] },
-    }
     if (ref && !q.has('utm_source')) {
       const [head, ...rest] = ref.split('-')
       const SRC = { dc: 'dcinside', th: 'threads', ig: 'instagram', gn: 'geeknews', yt: 'youtube', tt: 'tiktok', st: 'streamer', card: 'if-app' }
-      cfg.campaign_source = SRC[head] || head
-      cfg.campaign_medium = 'ref'
-      cfg.campaign_name = 'ref'
-      if (rest.length) cfg.campaign_content = rest.join('-')
+      q.delete('ref')
+      q.set('utm_source', SRC[head] || head)
+      q.set('utm_medium', 'ref')
+      q.set('utm_campaign', 'ref')
+      if (rest.length) q.set('utm_content', rest.join('-'))
+    }
+    const qs = q.toString()
+    const cfg = {
+      page_location: location.origin + location.pathname + (qs ? '?' + qs : ''),
+      linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] },
     }
     gtag('config', 'G-NJLVGS5VR2', cfg)
   }
