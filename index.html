@@ -144,10 +144,24 @@
   window.dataLayer = window.dataLayer || []
   function gtag() { dataLayer.push(arguments) }
   gtag('js', new Date())
-  gtag('config', 'G-NJLVGS5VR2', {
-    page_location: location.origin + location.pathname + location.search,
-    linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] },
-  })
+  {
+    // 예전 ?ref=<채널> 링크(이미 올린 글)도 GA 캠페인으로 센다. utm_이 있으면 그쪽이 우선
+    const q = new URLSearchParams(location.search)
+    const ref = q.get('ref')
+    const cfg = {
+      page_location: location.origin + location.pathname + location.search,
+      linker: { domains: ['whai2.github.io', 'if-web-novel.vercel.app'] },
+    }
+    if (ref && !q.has('utm_source')) {
+      const [head, ...rest] = ref.split('-')
+      const SRC = { dc: 'dcinside', th: 'threads', ig: 'instagram', gn: 'geeknews', yt: 'youtube', tt: 'tiktok', st: 'streamer', card: 'if-app' }
+      cfg.campaign_source = SRC[head] || head
+      cfg.campaign_medium = 'ref'
+      cfg.campaign_name = 'ref'
+      if (rest.length) cfg.campaign_content = rest.join('-')
+    }
+    gtag('config', 'G-NJLVGS5VR2', cfg)
+  }
 </script>
 </head>
 <body>
