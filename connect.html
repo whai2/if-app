@@ -133,6 +133,7 @@
     .works { grid-template-columns: repeat(3, 1fr); }
     section { padding: 72px 0; }
   }
+  details.manual{margin-top:10px}details.manual summary{cursor:pointer;color:var(--muted,#888);font-size:.92em}
 </style>
 <style>
   .doc { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
@@ -228,10 +229,13 @@
 <div class="path path-gpt">
   <div class="stepbox">
     <h3><span class="n">1</span>Codex 준비하기</h3>
+    <p>이프를 켜고 <b>설정 → AI 연결</b>에서 ChatGPT (Codex)의 <b>Codex 설치하기</b>를 누르면 끝이에요. OpenAI 공식 배포 파일을 받아 오고, 터미널은 열지 않아도 돼요(1~3분). 맥에 <a class="u" href="https://chatgpt.com/download" target="_blank" rel="noreferrer">ChatGPT 데스크톱 앱</a>이 이미 있으면 이 단계는 건너뛰어요.</p>
+    <details class="manual"><summary>직접 설치하고 싶다면 (터미널)</summary>
     <div class="os">
-      <div><h4>맥</h4><p><a class="u" href="https://chatgpt.com/download" target="_blank" rel="noreferrer">ChatGPT 데스크톱 앱</a>을 설치해 <b>응용 프로그램 폴더</b>에 두면 끝이에요. 이프가 앱 안에 들어 있는 Codex를 찾아 써요.</p></div>
+      <div><h4>맥</h4><p><a class="u" href="https://chatgpt.com/download" target="_blank" rel="noreferrer">ChatGPT 데스크톱 앱</a>을 설치해 <b>응용 프로그램 폴더</b>에 두면 이프가 앱 안에 들어 있는 Codex를 찾아 써요.</p></div>
       <div><h4>윈도우</h4><p><a class="u" href="https://nodejs.org/ko" target="_blank" rel="noreferrer">Node.js</a>를 설치한 뒤, PowerShell에 아래 한 줄을 붙여 넣어요.</p><pre class="cmd">npm install -g @openai/codex</pre></div>
     </div>
+    </details>
   </div>
   <div class="stepbox">
     <h3><span class="n">2</span>이프에서 연결하기</h3>
@@ -251,11 +255,14 @@
 <div class="path path-claude">
   <div class="stepbox">
     <h3><span class="n">1</span>Claude Code 설치하기</h3>
+    <p>이프를 켜고 <b>설정 → AI 연결</b>에서 Claude의 <b>Claude Code 설치하기</b>를 누르면 끝이에요. Anthropic 공식 설치 프로그램을 이프가 대신 실행하고, 터미널은 열지 않아도 돼요(1~3분).</p>
+    <details class="manual"><summary>직접 설치하고 싶다면 (터미널)</summary>
     <div class="os">
       <div><h4>맥</h4><p>터미널에 아래 한 줄을 붙여 넣어요.</p><pre class="cmd">curl -fsSL https://claude.ai/install.sh | bash</pre></div>
       <div><h4>윈도우</h4><p>PowerShell에 아래 한 줄을 붙여 넣어요.</p><pre class="cmd">irm https://claude.ai/install.ps1 | iex</pre></div>
     </div>
     <p>공식 안내: <a class="u" href="https://claude.com/claude-code" target="_blank" rel="noreferrer">claude.com/claude-code</a></p>
+    </details>
   </div>
   <div class="stepbox">
     <h3><span class="n">2</span>이프에서 연결하기</h3>
@@ -274,7 +281,7 @@
 
 <h2>막혔을 때</h2>
 <div class="faq">
-  <details><summary>'설치 필요'라고 떠요</summary><p>1단계 설치를 마친 뒤 AI 연결 옆 <b>상태 새로고침</b>을 눌러요. 맥에서 ChatGPT를 고른 경우, ChatGPT 앱이 <b>응용 프로그램 폴더</b>에 있어야 찾을 수 있어요. 윈도우는 설치 뒤 이프를 한 번 껐다 켜 주세요.</p></details>
+  <details><summary>'설치 필요'라고 떠요</summary><p><b>설치하기</b> 버튼이 안 보이면 이프를 최신 버전으로 다시 켜 주세요(자동 업데이트). 설치를 마친 뒤 AI 연결 옆 <b>상태 새로고침</b>을 눌러요. 맥에서 ChatGPT를 고른 경우, ChatGPT 앱이 <b>응용 프로그램 폴더</b>에 있어야 찾을 수 있어요. 윈도우는 설치 뒤 이프를 한 번 껐다 켜 주세요.</p></details>
   <details><summary>연결하기를 눌러도 브라우저가 안 열려요</summary><p>카드 아래에 뜨는 <b>여기</b> 링크를 눌러 로그인 화면을 직접 열어요.</p></details>
   <details><summary>로그인했는데 그대로 '연결 필요'예요</summary><p><b>상태 새로고침</b>을 누르고, 그래도 그대로면 <b>다시 연결</b>을 눌러 한 번 더 로그인해요.</p></details>
   <details><summary>돈이 더 나가나요?</summary><p>아니요. 이프는 무료이고, 이야기는 내 구독의 사용량으로 만들어져요. 메시지마다 결제하는 일은 없어요. 구독 사용량 한도에 닿으면 잠시 쉬었다 이어 가면 돼요.</p></details>

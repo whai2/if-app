@@ -336,11 +336,11 @@
 <script>
   // 배포 파일 주소. 비어 있으면 '준비 중'으로 보인다.
   const RELEASE = {
-    version: '0.2.5',
+    version: '0.2.6',
     date: '12/4',
-    macArm: 'https://github.com/whai2/if-app/releases/download/v0.2.5/if-0.2.5-mac-arm64.dmg',
-    macIntel: 'https://github.com/whai2/if-app/releases/download/v0.2.5/if-0.2.5-mac-x64.dmg',
-    win: 'https://github.com/whai2/if-app/releases/download/v0.2.5/if-0.2.5-win-setup.exe',
+    macArm: 'https://github.com/whai2/if-app/releases/download/v0.2.6/if-0.2.6-mac-arm64.dmg',
+    macIntel: 'https://github.com/whai2/if-app/releases/download/v0.2.6/if-0.2.6-mac-x64.dmg',
+    win: 'https://github.com/whai2/if-app/releases/download/v0.2.6/if-0.2.6-win-setup.exe',
   }
 
   const dl = (href, label, os, cls) =>
@@ -350,7 +350,7 @@
     el.innerHTML = dl(RELEASE.macArm, ' macOS', 'Apple 실리콘', 'primary') + dl(RELEASE.win, '⊞ Windows', '10 / 11', 'primary') + dl(RELEASE.macIntel, ' macOS', '인텔', 'ghost')
   })
   document.querySelector('[data-version]').textContent = `버전 ${RELEASE.version} · ${RELEASE.date} 업데이트`
-  document.querySelector('[data-updated]').textContent = `최근 업데이트 ${RELEASE.date} · v${RELEASE.version} · 첫 공개 뒤 이틀 동안 8번 업데이트 →`
+  document.querySelector('[data-updated]').textContent = `최근 업데이트 ${RELEASE.date} · v${RELEASE.version} · 첫 공개 뒤 이틀 동안 9번 업데이트 →`
 
   // 다운로드·웹 버튼 클릭을 애널리틱스 이벤트로
   const OS = { [RELEASE.macArm]: 'mac-arm64', [RELEASE.macIntel]: 'mac-x64', [RELEASE.win]: 'win' }
